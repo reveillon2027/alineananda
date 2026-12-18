@@ -103,12 +103,19 @@ h2 { font-size: clamp(30px, 5vw, 46px); }
 .wall { display: inline-grid; grid-template-columns: repeat(2, 16px); height: 16px; border-radius: 3px; overflow: hidden; vertical-align: -3px; margin-left: 6px; box-shadow: 0 0 0 1px var(--line); }
 .wall i { background: #E02B20; } .wall i:nth-child(even) { background: #3E9A4A; }
 .hearts { width: 17px; height: 14px; vertical-align: -1px; margin-left: 6px; fill: var(--clay); }
-.addr { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px 10px; }
-.addr .btn { padding: 7px 11px; font-size: 11px; letter-spacing: .1em; gap: 6px; flex: none; }
+.addr { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.addr .btn { padding: 8px 14px; font-size: 11px; letter-spacing: .1em; gap: 6px; flex: none; }
 .addr .btn svg { width: 13px; height: 13px; }
-.addr span { white-space: nowrap; font-size: clamp(9px, 2.6vw, 15px); }
-@media (max-width: 420px) { .addr { gap: 8px; } .addr span { font-size: clamp(8.5px, 2.5vw, 15px); } .addr .btn { padding: 6px 8px; font-size: 10px; letter-spacing: .08em; gap: 4px; } .addr .btn svg { width: 11px; height: 11px; } }
-@media (max-width: 349px) { .addr { flex-wrap: wrap; } }
+.addr > span { white-space: nowrap; font-size: clamp(9.5px, 3.1vw, 17px); }
+.alt-title { margin: 8px 0 0; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.routes { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.routes li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
+.routes a.imgl { font-size: 13px; color: var(--moss); }
+.routes a, .imglink { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--clay); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
+.routes a svg { width: 14px; height: 14px; flex: none; }
+.alt-note { margin: -4px 0 0; font-size: 13px; color: var(--muted); }
+.routes a { align-items: flex-start; line-height: 1.4; }
+.routes a svg { margin-top: 3px; }
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; background: var(--clay); color: #FBF4E8; text-decoration: none; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; border: 0; border-radius: 2px; cursor: pointer; font-family: var(--font-body); }
 .btn svg { width: 16px; height: 16px; flex: none; }
 .btn:hover { filter: brightness(1.08); }
@@ -128,6 +135,20 @@ h2 { font-size: clamp(30px, 5vw, 46px); }
 .pix .bank { color: var(--muted); }
 .copied { font-size: 14px; color: var(--caramel); margin-top: 6px; }
 .copied:empty { display: none; }
+
+
+/* Aviso de ausência */
+.two h2 + p { margin-top: 20px; }
+.rsvp-form { display: grid; gap: 18px; margin-top: 8px; max-width: 520px; }
+.field label { display: block; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin-bottom: 7px; }
+.field label small { text-transform: none; letter-spacing: .02em; font-weight: 300; font-size: 13px; }
+.field input, .field textarea { width: 100%; font: inherit; font-size: 16px; font-weight: 300; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 2px; padding: 12px 14px; }
+.field textarea { min-height: 112px; resize: vertical; }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--clay); box-shadow: 0 0 0 3px rgba(156, 79, 52, .14); }
+.rsvp-form .btn { justify-self: start; text-align: center; }
+.form-msg { font-size: 14px; min-height: 1.4em; margin: 0; color: var(--caramel); }
+.form-msg.err { color: var(--clay); }
+
 
 /* História */
 .story-head { text-align: center; } .story-head .label { max-width: none; text-align: center; }
@@ -204,6 +225,7 @@ footer .deco.gr { right: -10px; transform: scaleX(-1); }
       <a href="#local">Local</a>
       <a href="#presente">Presente</a>
       <a href="#historia">Nossa história</a>
+      <a href="#ausencia">Ausência</a>
     </nav>
   </div>
 </header>
@@ -229,12 +251,15 @@ footer .deco.gr { right: -10px; transform: scaleX(-1); }
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>
               Mapa
             </a>
+            <p class="alt-title">Como chegar</p>
+            <p class="alt-note">As rotas abaixo buscam evitar o bloqueio de acesso à praia e consideram como ponto de partida a Av. dos Holandeses, na altura do Spazio Olho d'Água.</p>
+            <ul class="routes"><li><a href="https://www.google.com/maps/dir/?api=1&origin=-2.491084,-44.230412&destination=-2.480028,-44.222722&waypoints=-2.48367,-44.22834%7C-2.48158,-44.222881&travelmode=driving" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Rota 1</span></a><a class="imgl" href="rotas/rota1.jpg" target="_blank" rel="noopener">ver em imagem</a></li><li><a href="https://www.google.com/maps/dir/?api=1&origin=-2.491084,-44.230412&destination=-2.480028,-44.222722&waypoints=-2.48367,-44.22834%7C-2.48021,-44.22101&travelmode=driving" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Rota 2</span></a><a class="imgl" href="rotas/rota2.jpg" target="_blank" rel="noopener">ver em imagem</a></li><li><a href="https://www.google.com/maps/dir/?api=1&origin=-2.491084,-44.230412&destination=-2.480028,-44.222722&waypoints=-2.481808,-44.21864%7C-2.48021,-44.22101&travelmode=driving" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Rota 3 (mais longa)</span></a><a class="imgl" href="rotas/rota3.jpg" target="_blank" rel="noopener">ver em imagem</a></li></ul>
           </dd>
         </div>
         <div class="detail">
           <dt>Referência</dt>
           <dd class="ref">
-            <span>A casa fica em frente a um muro vermelho e verde. <span class="wall" aria-hidden="true"><i></i><i></i></span></span>
+            <span>A casa fica em frente a um muro vermelho e verde.</span>
           </dd>
         </div>
         <div class="detail">
@@ -304,6 +329,32 @@ footer .deco.gr { right: -10px; transform: scaleX(-1); }
       </div>
     </div>
   </section>
+
+  <section class="band alt" id="ausencia">
+    <svg class="deco g" style="right:-18px;bottom:-14px;transform:scaleX(-1)" viewBox="0 0 160 175" aria-hidden="true"><use href="#gyp"/></svg>
+    <div class="wrap two">
+      <div>
+        <p class="label">Aviso de ausência</p>
+        <h2>Não poderei comparecer</h2>
+        <p>Imprevistos infelizmente podem acontecer. Se você não puder mais ir, por favor, avise a gente pelo formulário abaixo. Os nomes não aparecem para os outros convidados.</p>
+      </div>
+      <div>
+        <form class="rsvp-form" id="rsvp" novalidate>
+          <div class="field">
+            <label for="nome">Nome completo</label>
+            <input id="nome" name="nome" type="text" autocomplete="name" maxlength="120" placeholder="Seu nome e sobrenome" required>
+          </div>
+          <div class="field">
+            <label for="msg">Mensagem <small>(opcional)</small></label>
+            <textarea id="msg" name="msg" maxlength="500" placeholder="Se quiser, deixe um recado para nós"></textarea>
+          </div>
+          <a class="btn" id="send" href="https://wa.me/5598991542404" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Enviar aviso pelo WhatsApp</a>
+          <p class="form-msg" id="formmsg" role="status" aria-live="polite"></p>
+        </form>
+
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -355,6 +406,31 @@ footer .deco.gr { right: -10px; transform: scaleX(-1); }
   }
   box.addEventListener("click", copy);
 
+
+  /* Aviso de ausência: monta a mensagem e abre o WhatsApp com ela pronta */
+  var NUM = "5598991542404";
+  var nome = document.getElementById("nome"), msgEl = document.getElementById("msg");
+  var send = document.getElementById("send"), fm = document.getElementById("formmsg");
+  function build() {
+    var t = "Olá! Aviso de ausência no Réveillon Olho D'Água (31/12).\n\nNome: " + nome.value.trim() +
+      "\nNão poderei mais comparecer.";
+    if (msgEl.value.trim()) t += "\n\nMensagem: " + msgEl.value.trim();
+    send.href = "https://wa.me/" + NUM + "?text=" + encodeURIComponent(t);
+  }
+  nome.addEventListener("input", build); msgEl.addEventListener("input", build); build();
+  send.addEventListener("click", function (e) {
+    var n = nome.value.trim().split(/\s+/).filter(Boolean);
+    if (n.length < 2) {
+      e.preventDefault();
+      fm.className = "form-msg err";
+      fm.textContent = "Informe seu nome completo (nome e sobrenome).";
+      nome.focus();
+      return;
+    }
+    build();
+    fm.className = "form-msg";
+    fm.textContent = "Abrindo o WhatsApp com sua mensagem. Falta só apertar em enviar.";
+  });
   /* Frase final em uma linha só, em qualquer largura de tela */
   var fin = document.querySelector(".finale p");
   function fitFinale() {
@@ -376,5 +452,6 @@ footer .deco.gr { right: -10px; transform: scaleX(-1); }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitFinale);
 })();
 </script>
+
 
 </body></html>
